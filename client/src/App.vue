@@ -3,6 +3,12 @@
     <header class="top-nav">
       <div class="nav-container">
         <div class="logo">
+          <svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+            <rect class="crate crate-1" x="3" y="19" width="12" height="10" rx="1.5" fill="#0f172a" />
+            <rect class="crate crate-2" x="17" y="19" width="12" height="10" rx="1.5" fill="#64748b" />
+            <rect class="crate crate-3" x="10" y="7" width="12" height="10" rx="1.5" fill="#3b82f6" />
+            <path class="crate-line" d="M5 24h8M19 24h8M12 12h8" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
           <h1>{{ t('nav.companyName') }}</h1>
           <span class="subtitle">{{ t('nav.subtitle') }}</span>
         </div>
@@ -22,7 +28,10 @@
           <router-link to="/demand" :class="{ active: $route.path === '/demand' }">
             {{ t('nav.demandForecast') }}
           </router-link>
-          <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
+          <router-link to="/restocking" :class="{ active: $route.path === '/restocking' }">
+            {{ t('nav.restocking') }}
+          </router-link>
+          <router-link to="/reports":class="{ active: $route.path === '/reports' }">
             Reports
           </router-link>
         </nav>
@@ -213,6 +222,54 @@ body {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+  align-self: center;
+  overflow: visible;
+}
+
+.logo-mark .crate {
+  opacity: 0;
+  animation: crate-drop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.logo-mark .crate-1 { animation-delay: 0.05s; }
+.logo-mark .crate-2 { animation-delay: 0.2s; }
+
+.logo-mark .crate-3 {
+  animation:
+    crate-drop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards,
+    crate-float 3.5s ease-in-out 1.2s infinite;
+}
+
+.logo-mark .crate-line {
+  opacity: 0;
+  animation: crate-fade 0.4s ease-out 0.8s forwards;
+}
+
+@keyframes crate-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes crate-float {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-1.5px); }
+}
+
+@keyframes crate-fade {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark .crate,
+  .logo-mark .crate-3,
+  .logo-mark .crate-line {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 .logo h1 {

@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -112,6 +113,12 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: {
+      title: 'Submitted Orders',
+      empty: 'No restocking orders have been submitted yet.',
+      leadTime: 'Lead Time',
+      leadTimeDays: '{count} days'
+    },
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -196,6 +203,40 @@ export default {
     orderStatus: 'Order Status',
     all: 'All',
     allMonths: 'All Months'
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan a restock order based on forecasted demand and your budget',
+    budget: 'Budget',
+    budgetHint: 'Maximum: {max}',
+    noNeed: 'No items currently need restocking.',
+    noRecommendations: 'No items can be purchased with the current budget.',
+    spent: 'Total Spend',
+    remaining: 'Remaining Budget',
+    itemCount: 'Items to Order',
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    loadFailed: 'Failed to load restocking data',
+    orderFailed: 'Failed to place order',
+    confirmation: {
+      title: 'Order submitted',
+      orderNumber: 'Order number',
+      expectedDelivery: 'Expected delivery',
+      leadTime: 'Lead time',
+      days: '{count} days',
+      viewOrders: 'View in Orders'
+    },
+    table: {
+      sku: 'SKU',
+      name: 'Item',
+      trend: 'Trend',
+      need: 'Need',
+      quantity: 'Recommended Qty',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total'
+    }
   },
 
   // Statuses
